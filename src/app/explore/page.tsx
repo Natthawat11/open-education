@@ -39,6 +39,14 @@ const learningModes = [
     action: "Explore guided courses",
     icon: Route,
   },
+  {
+    title: "Try a sample lesson",
+    label: "Interactive Demo",
+    description: "Experience a real lesson flow: read an explanation, work through an example, answer a checkpoint, and see your progress.",
+    href: "/try-learning",
+    action: "Start a free demo",
+    icon: BookOpenCheck,
+  },
 ];
 
 export default async function ExplorePage() {
@@ -69,7 +77,7 @@ export default async function ExplorePage() {
           <div className="eyebrow">Choose how you want to learn</div>
           <h2 className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">There is more than one way forward.</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">These are flexible ways to use the platform, not permanent choices. You can switch between them whenever your interests or goals change.</p>
-          <div className="mt-7 grid gap-4 lg:grid-cols-3">
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {learningModes.map((mode) => {
               const Icon = mode.icon;
               return (
