@@ -1,3 +1,4 @@
+import { ConfirmSubmitButton } from "@/components/collections/confirm-submit-button";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, BookOpen, Globe2, Link2, LockKeyhole, Plus, Trash2 } from "lucide-react";
@@ -92,7 +93,7 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
               {sections && sections.length > 0 ? sections.map((section) => (
                 <div key={section.id} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
                   <span className="text-sm font-semibold text-slate-700">{section.title}</span>
-                  <form action={deleteCollectionSection}><input type="hidden" name="id" value={section.id}/><input type="hidden" name="collection_id" value={collection.id}/><button type="submit" aria-label={"Remove section " + section.title} className="text-slate-400 hover:text-rose-600"><Trash2 size={15}/></button></form>
+                  <form action={deleteCollectionSection}><input type="hidden" name="id" value={section.id}/><input type="hidden" name="collection_id" value={collection.id}/><ConfirmSubmitButton label="Remove" ariaLabel={"Remove section " + section.title} message="Remove this section? Resources in it will remain in your collection." className="text-xs font-semibold text-slate-400 hover:text-rose-600"/></form>
                 </div>
               )) : <p className="rounded-xl border border-dashed border-slate-200 px-4 py-5 text-center text-sm text-slate-400">No sections yet. You can add them whenever you want.</p>}
             </div>
@@ -108,7 +109,7 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
                 return <article key={item.id} className="soft-card p-5">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex min-w-0 items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700"><BookOpen size={19}/></span><div className="min-w-0"><h3 className="truncate font-bold text-slate-900">{course?.title ?? "Learning resource"}</h3><p className="mt-1 line-clamp-1 text-xs text-slate-400">{course?.description ?? "Resource details are not currently available."}</p><p className="mt-1 text-xs text-blue-600">{item.section_id ? sectionById.get(item.section_id) ?? "Section" : "Unsectioned"}</p></div></div>
-                    <form action={removeCollectionItem}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="collection_id" value={collection.id}/><button type="submit" className="shrink-0 text-xs font-semibold text-slate-400 hover:text-rose-600">Remove</button></form>
+                    <form action={removeCollectionItem}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="collection_id" value={collection.id}/><ConfirmSubmitButton label="Remove" message="Remove this resource from the collection? The original learning resource will not be deleted." className="shrink-0 text-xs font-semibold text-slate-400 hover:text-rose-600"/></form>
                   </div>
                   <form action={saveCollectionItemNote} className="mt-4 border-t border-slate-100 pt-4">
                     <input type="hidden" name="item_id" value={item.id}/><input type="hidden" name="collection_id" value={collection.id}/>
