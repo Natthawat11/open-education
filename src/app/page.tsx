@@ -11,9 +11,9 @@ const areas = [
 ];
 
 const steps = [
-  ["01", "Explore knowledge", "Discover open resources, subjects, and learning communities."],
-  ["02", "Choose your path", "Follow a structured course or shape a route around your goals."],
-  ["03", "Learn with AI", "Ask questions, request explanations, and practise at your pace."],
+  ["01", "Explore freely", "Start with any subject or question. You do not need a fixed goal or a chosen specialization."],
+  ["02", "Choose how to learn", "Refresh foundations across subjects, follow a guided course, or move between topics at your own pace."],
+  ["03", "Learn with support", "Ask questions, request explanations, and practise with tools that help you understand."],
 ];
 
 export default async function Home() {
@@ -62,7 +62,7 @@ export default async function Home() {
           <div className="relative z-10">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-bold text-blue-700 shadow-sm"><Sparkles size={14}/> A world of knowledge, open to everyone</div>
             <h1 className="max-w-[720px] text-5xl leading-[1.08] font-black tracking-[-.055em] text-slate-950 sm:text-6xl lg:text-[68px]">Learning has no <span className="text-blue-600">boundaries.</span></h1>
-            <p className="mt-7 max-w-[570px] text-lg leading-8 text-slate-600">Explore knowledge, build your own learning path, and learn with an AI tutor that helps you understand — not just memorise.</p>
+            <p className="mt-7 max-w-[570px] text-lg leading-8 text-slate-600">Explore freely, strengthen your foundations across subjects, or follow a guided path. You do not need a final destination to begin learning.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/explore" className="rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700">Explore the platform <ArrowRight className="ml-2 inline" size={16}/></Link>
               <a href="#how-it-works" className="rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 transition hover:border-blue-200">Discover how it works</a>
