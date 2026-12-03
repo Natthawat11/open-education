@@ -59,7 +59,8 @@ export async function signup(_previousState: AuthState, formData: FormData): Pro
 
   const supabase = await createClient();
   const headerStore = await headers();
-  const origin = headerStore.get("origin")
+  const origin = process.env.NEXT_PUBLIC_SITE_URL
+    ?? headerStore.get("origin")
     ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 
   const { data, error } = await supabase.auth.signUp({
