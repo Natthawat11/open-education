@@ -28,9 +28,9 @@ export default function Home() {
             <Link className="nav-link" href="/courses">Courses</Link><a className="nav-link" href="#how-it-works">How it works</a>
             <a className="nav-link" href="#about">About</a>
           </nav>
-          <div className="flex items-center gap-3">
-            <a href="#about" className="hidden text-sm font-semibold text-slate-600 transition hover:text-blue-600 sm:inline">About us</a>
-            <Link href="/courses" className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">Start learning <ArrowRight className="ml-1 inline" size={15}/></Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/login" className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-blue-600">Sign in</Link>
+            <Link href="/register" className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 sm:px-5">Join free <ArrowRight className="ml-1 inline" size={15}/></Link>
           </div>
         </div>
       </header>
