@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BookOpen, Compass, GraduationCap, Sparkles } from "lucide-react";
+import { BookOpen, Compass, GraduationCap, Sparkles, Bookmark } from "lucide-react";
 import { logout } from "@/app/actions/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -48,6 +48,12 @@ export default async function DashboardPage() {
             <h2 className="mt-5 font-extrabold text-slate-900">Browse courses</h2>
             <p className="mt-2 text-sm leading-6 text-slate-500">Follow a structured learning path at your own pace.</p>
             <span className="mt-5 inline-block text-sm font-bold text-blue-600">View courses →</span>
+          </Link>
+          <Link href="/dashboard/collections" className="soft-card group p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700"><Bookmark size={22}/></div>
+            <h2 className="mt-5 font-extrabold text-slate-900">Learning Collections</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-500">Gather resources across subjects and organise your own learning library.</p>
+            <span className="mt-5 inline-block text-sm font-bold text-blue-600">Manage collections →</span>
           </Link>
           <div className="soft-card p-6">
             <div className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700"><Sparkles size={22}/></div>
