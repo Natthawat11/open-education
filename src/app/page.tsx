@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { logout } from "@/app/actions/auth";
 import { ArrowRight, BookOpen, BrainCircuit, Compass, Globe2, GraduationCap, Layers3, Sparkles } from "lucide-react";
 
 const areas = [
@@ -14,7 +16,13 @@ const steps = [
   ["03", "Learn with AI", "Ask questions, request explanations, and practise at your pace."],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const displayName = typeof user?.user_metadata?.display_name === "string"
+    ? user.user_metadata.display_name
+    : user?.email;
+
   return (
     <main className="overflow-hidden">
       <header className="border-b border-slate-100 bg-white/90">
@@ -29,8 +37,22 @@ export default function Home() {
             <a className="nav-link" href="#about">About</a>
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/login" className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-blue-600">Sign in</Link>
-            <Link href="/register" className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 sm:px-5">Join free <ArrowRight className="ml-1 inline" size={15}/></Link>
+            {user ? (
+              <>
+                <span className="hidden max-w-[180px] truncate text-sm font-medium text-slate-500 sm:inline" title={user.email ?? undefined}>
+                  {displayName ? `Hi, ${displayName}` : "Signed in"}
+                </span>
+                <Link href="/dashboard" className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 sm:px-5">Dashboard <ArrowRight className="ml-1 inline" size={15}/></Link>
+                <form action={logout}>
+                  <button type="submit" className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-blue-600">Sign out</button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-blue-600">Sign in</Link>
+                <Link href="/register" className="rounded-full bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 sm:px-5">Join free <ArrowRight className="ml-1 inline" size={15}/></Link>
+              </>
+            )}
           </div>
         </div>
       </header>
