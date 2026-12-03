@@ -1,3 +1,4 @@
+import { ConfirmSubmitButton } from "@/components/collections/confirm-submit-button";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookMarked, Plus, Globe2, LockKeyhole, Link2 } from "lucide-react";
@@ -82,7 +83,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
                     </div>
                     <form action={deleteCollection} className="mt-3 border-t border-slate-100 pt-3 text-right">
                       <input type="hidden" name="id" value={collection.id}/>
-                      <button type="submit" className="text-xs font-semibold text-slate-400 transition hover:text-rose-600">Delete collection</button>
+                      <ConfirmSubmitButton label="Delete collection" message="Delete this collection? Its saved notes and item references will also be removed, but the learning resources themselves will remain." className="text-xs font-semibold text-slate-400 transition hover:text-rose-600"/>
                     </form>
                   </article>
                 ))}
