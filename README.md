@@ -28,7 +28,7 @@ The initial PostgreSQL schema is versioned in `supabase/migrations/`. It covers 
 Apply migrations only to the intended Supabase project (`open-education` in the `VANTIS` organization) after verifying the project reference in the Supabase Dashboard. Never commit database passwords, service-role keys, or other secrets. The browser may use only the publishable/anon key; privileged operations must run server-side.
 
 ## Project status
-Early foundation (0.1.0). Public landing page, course catalog, knowledge explorer, and initial database migration are in the repository. The database migration has been committed but has **not yet been applied** to Supabase. Authentication UI, content management, learning progress UI, and AI tutoring remain in progress.
+Early foundation (0.1.0). Public landing page, course catalog, knowledge explorer, Supabase sign-in/sign-up actions, email confirmation callback, protected learner dashboard, and session-refresh middleware are in the repository. The initial database migration is committed. Verify its applied state in the VANTIS Supabase project before enabling database-backed catalog features. Content management, learning progress UI, and AI tutoring remain in progress.
 
 ## License
 The source code is intended to be open source. Educational content may have separate licenses; check each resource's attribution and license metadata.
