@@ -75,6 +75,7 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
               <div><label htmlFor="description" className="mb-2 block text-sm font-semibold text-slate-700">Description</label><textarea id="description" name="description" maxLength={2000} rows={3} defaultValue={collection.description ?? ""} className="auth-input resize-y"/></div>
               <div><label htmlFor="visibility" className="mb-2 block text-sm font-semibold text-slate-700">Visibility</label><select id="visibility" name="visibility" defaultValue={collection.visibility} className="auth-input"><option value="private">Private — only me</option><option value="unlisted">Unlisted — anyone with the link</option><option value="public">Public — community discovery</option></select></div>
               <p className="text-xs leading-5 text-slate-400">Switching to Unlisted or Public publishes this collection. Switching to Private returns it to draft. Unlisted links are not confidential.</p>
+              {collection.publication_status === "published" && collection.visibility !== "private" && <Link href={"/collections/" + collection.id} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700">Open shared collection <Link2 size={15}/></Link>}
               <button type="submit" className="rounded-full bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700">Save changes</button>
             </form>
           </section>
