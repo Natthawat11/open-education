@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, BrainCircuit, Compass, Globe2, GraduationCap, Layers3, Menu, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, BrainCircuit, Compass, Globe2, GraduationCap, Layers3, Sparkles } from "lucide-react";
 
 const areas = [
   { title: "Mathematics", detail: "Build foundations, explore ideas, and solve problems.", icon: "∑", count: "Foundations to advanced" },
@@ -29,7 +29,7 @@ export default function Home() {
             <a className="nav-link" href="#about">About</a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/login" className="hidden text-sm font-semibold text-slate-600 sm:inline">Log in</Link>
+            <a href="#about" className="hidden text-sm font-semibold text-slate-600 transition hover:text-blue-600 sm:inline">About us</a>
             <Link href="/explore" className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">Start learning <ArrowRight className="ml-1 inline" size={15}/></Link>
           </div>
         </div>
