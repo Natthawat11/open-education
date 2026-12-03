@@ -82,7 +82,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
                     </div>
                     <form action={deleteCollection} className="mt-3 border-t border-slate-100 pt-3 text-right">
                       <input type="hidden" name="id" value={collection.id}/>
-                      <button type="submit" className="text-xs font-semibold text-slate-400 transition hover:text-rose-600" onClick={(event) => { if (!window.confirm("Delete this collection? Its saved notes and item references will also be removed, but the learning resources themselves will remain.")) event.preventDefault(); }}>Delete collection</button>
+                      <button type="submit" className="text-xs font-semibold text-slate-400 transition hover:text-rose-600">Delete collection</button>
                     </form>
                   </article>
                 ))}
