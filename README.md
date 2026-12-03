@@ -22,8 +22,13 @@ Next.js App Router, TypeScript, Tailwind CSS, Supabase (Auth/Postgres/Storage), 
 
 Supabase and AI features remain optional until their environment variables are configured.
 
+## Database foundation
+The initial PostgreSQL schema is versioned in `supabase/migrations/`. It covers profiles and trusted role assignments, faculties, courses, modules, lessons, knowledge nodes and relations, reviewed content versions and sources, enrollments, and private learning progress. The migration enables Row Level Security on every application table and grants public read access only to published catalog content.
+
+Apply migrations only to the intended Supabase project (`open-education` in the `VANTIS` organization) after verifying the project reference in the Supabase Dashboard. Never commit database passwords, service-role keys, or other secrets. The browser may use only the publishable/anon key; privileged operations must run server-side.
+
 ## Project status
-Early foundation (0.1.0). Public landing page and initial application architecture are being established. Authentication, content management, learning progress, and AI tutoring are planned next.
+Early foundation (0.1.0). Public landing page, course catalog, knowledge explorer, and initial database migration are in the repository. The database migration has been committed but has **not yet been applied** to Supabase. Authentication UI, content management, learning progress UI, and AI tutoring remain in progress.
 
 ## License
 The source code is intended to be open source. Educational content may have separate licenses; check each resource's attribution and license metadata.
