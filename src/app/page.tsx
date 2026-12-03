@@ -32,7 +32,7 @@ export default async function Home() {
             <span className="text-[15px] font-black tracking-tight">OPEN <span className="text-blue-600">EDUCATION</span></span>
           </Link>
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-            <a className="nav-link" href="#explore">Explore</a>
+            <a className="nav-link" href="#explore">Explore</a><Link className="nav-link" href="/try-learning">Try a lesson</Link>
             <Link className="nav-link" href="/courses">Courses</Link><a className="nav-link" href="#how-it-works">How it works</a>
             <a className="nav-link" href="#about">About</a>
           </nav>
@@ -65,7 +65,7 @@ export default async function Home() {
             <p className="mt-7 max-w-[570px] text-lg leading-8 text-slate-600">Explore freely, strengthen your foundations across subjects, or follow a guided path. You do not need a final destination to begin learning.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/explore" className="rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700">Explore the platform <ArrowRight className="ml-2 inline" size={16}/></Link>
-              <a href="#how-it-works" className="rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 transition hover:border-blue-200">Discover how it works</a>
+              <Link href="/try-learning" className="rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 transition hover:border-blue-200">Try a sample lesson <ArrowRight className="ml-2 inline" size={16}/></Link>
             </div>
             <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-xs font-semibold text-slate-500">
               <span className="flex items-center gap-2"><Globe2 size={15} className="text-blue-600"/> Global by design</span>
