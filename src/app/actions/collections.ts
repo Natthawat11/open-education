@@ -118,16 +118,22 @@ export async function deleteCollectionSection(formData: FormData) {
 export async function addCourseToCollection(formData: FormData) {
   const collectionId = value(formData, "collection_id");
   const courseId = value(formData, "course_id");
-  if (!z.string().uuid().safeParse(collectionId).success || !z.string().uuid().safeParse(courseId).success) {
+  const sectionId = value(formData, "section_id");
+  if (!z.string().uuid().safeParse(collectionId).success || !z.string().uuid().safeParse(courseId).success || (sectionId && !z.string().uuid().safeParse(sectionId).success)) {
     redirect("/dashboard/collections?error=Choose%20a%20valid%20course.");
   }
   const { supabase } = await requireUser();
   const { data: course } = await supabase.from("courses").select("id").eq("id", courseId).eq("status", "published").maybeSingle();
   if (!course) redirect("/dashboard/collections/" + collectionId + "?error=That%20course%20is%20not%20available.");
+  if (sectionId) {
+    const { data: section } = await supabase.from("learning_collection_sections").select("id").eq("id", sectionId).eq("collection_id", collectionId).maybeSingle();
+    if (!section) redirect("/dashboard/collections/" + collectionId + "?error=Choose%20a%20section%20from%20this%20collection.");
+  }
   const { data: lastItem } = await supabase.from("learning_collection_items")
     .select("position").eq("collection_id", collectionId).order("position", { ascending: false }).limit(1).maybeSingle();
   const { error } = await supabase.from("learning_collection_items").insert({
     collection_id: collectionId,
+    section_id: sectionId || null,
     resource_type: "course",
     course_id: courseId,
     position: (lastItem?.position ?? -1) + 1,
@@ -148,4 +154,25 @@ export async function removeCollectionItem(formData: FormData) {
   if (error) redirect("/dashboard/collections/" + collectionId + "?error=Could%20not%20remove%20that%20item.");
   revalidatePath("/dashboard/collections/" + collectionId);
   redirect("/dashboard/collections/" + collectionId + "?notice=Item%20removed.");
+}
+
+export async function saveCollectionItemNote(formData: FormData) {
+  const itemId = value(formData, "item_id");
+  const collectionId = value(formData, "collection_id");
+  const note = value(formData, "note");
+  if (!z.string().uuid().safeParse(itemId).success || !z.string().uuid().safeParse(collectionId).success || note.length > 5000) {
+    redirect("/dashboard/collections?error=Please%20check%20your%20note.");
+  }
+  const { supabase, user } = await requireUser();
+  const { data: item } = await supabase.from("learning_collection_items").select("id").eq("id", itemId).eq("collection_id", collectionId).maybeSingle();
+  if (!item) redirect("/dashboard/collections?error=That%20resource%20is%20not%20in%20your%20collection.");
+  const { error } = await supabase.from("learning_collection_item_notes").upsert({
+    item_id: itemId,
+    owner_id: user.id,
+    note,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "item_id" });
+  if (error) redirect("/dashboard/collections/" + collectionId + "?error=Could%20not%20save%20your%20private%20note.");
+  revalidatePath("/dashboard/collections/" + collectionId);
+  redirect("/dashboard/collections/" + collectionId + "?notice=Private%20note%20saved.");
 }
