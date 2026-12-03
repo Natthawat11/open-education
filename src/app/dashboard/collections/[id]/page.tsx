@@ -1,7 +1,7 @@
 import { ConfirmSubmitButton } from "@/components/collections/confirm-submit-button";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, BookOpen, Globe2, Link2, LockKeyhole, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Globe2, Link2, LockKeyhole, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { addCollectionSection, addCourseToCollection, deleteCollectionSection, removeCollectionItem, saveCollectionItemNote, updateCollection } from "@/app/actions/collections";
 
@@ -30,7 +30,7 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
 
   const [{ data: sections }, { data: items }, { data: courses }] = await Promise.all([
     supabase.from("learning_collection_sections").select("id, title, description, position").eq("collection_id", id).order("position", { ascending: true }),
-    supabase.from("learning_collection_items").select("id, course_id, position, curator_note").eq("collection_id", id).order("position", { ascending: true }),
+    supabase.from("learning_collection_items").select("id, course_id, section_id, position, curator_note").eq("collection_id", id).order("position", { ascending: true }),
     supabase.from("courses").select("id, title, slug, description, level").eq("status", "published").order("title", { ascending: true }),
   ]);
   const itemIds = (items ?? []).map((item) => item.id);
