@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, BookOpen, Globe2, Link2, LockKeyhole, Plus, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { addCollectionSection, addCourseToCollection, deleteCollectionSection, removeCollectionItem, updateCollection } from "@/app/actions/collections";
+import { addCollectionSection, addCourseToCollection, deleteCollectionSection, removeCollectionItem, saveCollectionItemNote, updateCollection } from "@/app/actions/collections";
 
 export const metadata = {
   title: "Collection — OPEN EDUCATION",
@@ -32,6 +32,12 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
     supabase.from("learning_collection_items").select("id, course_id, position, curator_note").eq("collection_id", id).order("position", { ascending: true }),
     supabase.from("courses").select("id, title, slug, description, level").eq("status", "published").order("title", { ascending: true }),
   ]);
+  const itemIds = (items ?? []).map((item) => item.id);
+  const { data: notes } = itemIds.length
+    ? await supabase.from("learning_collection_item_notes").select("item_id, note").in("item_id", itemIds)
+    : { data: [] as { item_id: string; note: string }[] };
+  const noteByItem = new Map((notes ?? []).map((note) => [note.item_id, note.note]));
+  const sectionById = new Map((sections ?? []).map((section) => [section.id, section.title]));
   const courseIds = (items ?? []).map((item) => item.course_id).filter((courseId): courseId is string => Boolean(courseId));
   const { data: savedCourses } = courseIds.length
     ? await supabase.from("courses").select("id, title, slug, description").in("id", courseIds)
@@ -98,9 +104,17 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
             <div className="mt-5 space-y-3">
               {items.map((item) => {
                 const course = item.course_id ? savedById.get(item.course_id) : undefined;
-                return <article key={item.id} className="soft-card flex items-center justify-between gap-4 p-5">
-                  <div className="flex min-w-0 items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700"><BookOpen size={19}/></span><div className="min-w-0"><h3 className="truncate font-bold text-slate-900">{course?.title ?? "Learning resource"}</h3><p className="mt-1 line-clamp-1 text-xs text-slate-400">{course?.description ?? "Resource details are not currently available."}</p></div></div>
-                  <form action={removeCollectionItem}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="collection_id" value={collection.id}/><button type="submit" className="shrink-0 text-xs font-semibold text-slate-400 hover:text-rose-600">Remove</button></form>
+                return <article key={item.id} className="soft-card p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex min-w-0 items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700"><BookOpen size={19}/></span><div className="min-w-0"><h3 className="truncate font-bold text-slate-900">{course?.title ?? "Learning resource"}</h3><p className="mt-1 line-clamp-1 text-xs text-slate-400">{course?.description ?? "Resource details are not currently available."}</p><p className="mt-1 text-xs text-blue-600">{item.section_id ? sectionById.get(item.section_id) ?? "Section" : "Unsectioned"}</p></div></div>
+                    <form action={removeCollectionItem}><input type="hidden" name="id" value={item.id}/><input type="hidden" name="collection_id" value={collection.id}/><button type="submit" className="shrink-0 text-xs font-semibold text-slate-400 hover:text-rose-600">Remove</button></form>
+                  </div>
+                  <form action={saveCollectionItemNote} className="mt-4 border-t border-slate-100 pt-4">
+                    <input type="hidden" name="item_id" value={item.id}/><input type="hidden" name="collection_id" value={collection.id}/>
+                    <label htmlFor={"note-" + item.id} className="mb-2 block text-xs font-bold text-slate-600">Your private note</label>
+                    <textarea id={"note-" + item.id} name="note" maxLength={5000} rows={2} defaultValue={noteByItem.get(item.id) ?? ""} placeholder="Write a reminder, question, or thought..." className="auth-input resize-y text-sm"/>
+                    <div className="mt-2 flex justify-end"><button type="submit" className="rounded-full border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:border-blue-200 hover:text-blue-700">Save note</button></div>
+                  </form>
                 </article>;
               })}
             </div>
@@ -117,7 +131,7 @@ export default async function CollectionDetailPage({ params, searchParams }: { p
           <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-slate-900">Available courses</h2><Link href="/courses" className="text-sm font-bold text-blue-600 hover:text-blue-700">Browse previews</Link></div>
           {availableCourses.length > 0 ? (
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {availableCourses.map((course) => <article key={course.id} className="soft-card flex items-center justify-between gap-4 p-5"><div className="min-w-0"><h3 className="font-bold text-slate-900">{course.title}</h3><p className="mt-1 text-xs text-slate-400">{course.level} · {course.description ?? "Published course"}</p></div><form action={addCourseToCollection}><input type="hidden" name="collection_id" value={collection.id}/><input type="hidden" name="course_id" value={course.id}/><button type="submit" className="shrink-0 rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Add</button></form></article>)}
+              {availableCourses.map((course) => <article key={course.id} className="soft-card flex items-center justify-between gap-4 p-5"><div className="min-w-0"><h3 className="font-bold text-slate-900">{course.title}</h3><p className="mt-1 text-xs text-slate-400">{course.level} · {course.description ?? "Published course"}</p></div><form action={addCourseToCollection} className="flex shrink-0 flex-col gap-2"><input type="hidden" name="collection_id" value={collection.id}/><input type="hidden" name="course_id" value={course.id}/>{sections && sections.length > 0 && <select name="section_id" aria-label="Choose section" defaultValue="" className="max-w-36 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs"><option value="">No section</option>{sections.map((section) => <option key={section.id} value={section.id}>{section.title}</option>)}</select>}<button type="submit" className="rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Add</button></form></article>)}
             </div>
           ) : (
             <p className="mt-4 rounded-xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-500">There are no published courses in the live catalogue yet. The course pages currently show learning previews, so they are not added as real resources until their content is published.</p>
